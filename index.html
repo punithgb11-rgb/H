@@ -1,0 +1,639 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Text To Word</title></head><body><p style="margin: 0;">&lt;!DOCTYPE html&gt;</p>
+<p style="margin: 0;">&lt;html lang="en"&gt;</p>
+<p style="margin: 0;">&lt;head&gt;</p>
+<p style="margin: 0;">&lt;meta charset="UTF-8" /&gt;</p>
+<p style="margin: 0;">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p style="margin: 0;">&lt;title&gt;Forever Yours&lt;/title&gt;</p>
+<p style="margin: 0;">&lt;link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet"&gt;</p>
+<p style="margin: 0;">&lt;script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"&gt;&lt;/script&gt;</p>
+<p style="margin: 0;">&lt;style&gt;</p>
+<p style="margin: 0;">* {</p>
+<p style="margin: 0;">box-sizing: border-box;</p>
+<p style="margin: 0;">margin: 0;</p>
+<p style="margin: 0;">padding: 0;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">body {</p>
+<p style="margin: 0;">min-height: 100vh;</p>
+<p style="margin: 0;">display: flex;</p>
+<p style="margin: 0;">justify-content: center;</p>
+<p style="margin: 0;">align-items: center;</p>
+<p style="margin: 0;">font-family: 'Poppins', sans-serif;</p>
+<p style="margin: 0;">background: linear-gradient(135deg, #ffe4ec 0%, #f8d4e8 35%, #d6ebff 70%, #c2e0ff 100%);</p>
+<p style="margin: 0;">overflow-x: hidden;</p>
+<p style="margin: 0;">position: relative;</p>
+<p style="margin: 0;">padding: 20px;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">/* Floating Background Hearts */</p>
+<p style="margin: 0;">.hearts-bg {</p>
+<p style="margin: 0;">position: fixed;</p>
+<p style="margin: 0;">inset: 0;</p>
+<p style="margin: 0;">pointer-events: none;</p>
+<p style="margin: 0;">overflow: hidden;</p>
+<p style="margin: 0;">z-index: 0;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.floating-heart {</p>
+<p style="margin: 0;">position: absolute;</p>
+<p style="margin: 0;">bottom: -60px;</p>
+<p style="margin: 0;">animation: floatUp linear infinite;</p>
+<p style="margin: 0;">opacity: 0.7;</p>
+<p style="margin: 0;">user-select: none;</p>
+<p style="margin: 0;">filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">@keyframes floatUp {</p>
+<p style="margin: 0;">0% {</p>
+<p style="margin: 0;">transform: translateY(0) rotate(0deg) scale(0.8);</p>
+<p style="margin: 0;">opacity: 0;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">15% {</p>
+<p style="margin: 0;">opacity: 0.8;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">85% {</p>
+<p style="margin: 0;">opacity: 0.8;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">100% {</p>
+<p style="margin: 0;">transform: translateY(-115vh) rotate(360deg) scale(1.2);</p>
+<p style="margin: 0;">opacity: 0;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">/* Glassmorphic Card */</p>
+<p style="margin: 0;">.card {</p>
+<p style="margin: 0;">position: relative;</p>
+<p style="margin: 0;">z-index: 10;</p>
+<p style="margin: 0;">width: 100%;</p>
+<p style="margin: 0;">max-width: 440px;</p>
+<p style="margin: 0;">padding: 36px 28px;</p>
+<p style="margin: 0;">border-radius: 28px;</p>
+<p style="margin: 0;">background: rgba(255, 255, 255, 0.48);</p>
+<p style="margin: 0;">backdrop-filter: blur(18px);</p>
+<p style="margin: 0;">-webkit-backdrop-filter: blur(18px);</p>
+<p style="margin: 0;">border: 1.5px solid rgba(255, 255, 255, 0.78);</p>
+<p style="margin: 0;">box-shadow: 0 20px 50px rgba(180, 120, 180, 0.25);</p>
+<p style="margin: 0;">text-align: center;</p>
+<p style="margin: 0;">animation: fadeIn 0.6s ease forwards;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.card.hidden {</p>
+<p style="margin: 0;">display: none;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">@keyframes fadeIn {</p>
+<p style="margin: 0;">from {</p>
+<p style="margin: 0;">opacity: 0;</p>
+<p style="margin: 0;">transform: translateY(14px) scale(0.96);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">to {</p>
+<p style="margin: 0;">opacity: 1;</p>
+<p style="margin: 0;">transform: translateY(0) scale(1);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.card.shake {</p>
+<p style="margin: 0;">animation: shake 0.45s ease-in-out;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">@keyframes shake {</p>
+<p style="margin: 0;">0%, 100% { transform: translateX(0); }</p>
+<p style="margin: 0;">20% { transform: translateX(-10px); }</p>
+<p style="margin: 0;">40% { transform: translateX(10px); }</p>
+<p style="margin: 0;">60% { transform: translateX(-7px); }</p>
+<p style="margin: 0;">80% { transform: translateX(7px); }</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.heart-pair {</p>
+<p style="margin: 0;">font-size: 2.5rem;</p>
+<p style="margin: 0;">margin-bottom: 8px;</p>
+<p style="margin: 0;">display: inline-block;</p>
+<p style="margin: 0;">animation: pulse 1.8s ease-in-out infinite;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">@keyframes pulse {</p>
+<p style="margin: 0;">0%, 100% { transform: scale(1); }</p>
+<p style="margin: 0;">50% { transform: scale(1.12); }</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">h1 {</p>
+<p style="margin: 0;">font-family: 'Great Vibes', cursive;</p>
+<p style="margin: 0;">font-size: 2.7rem;</p>
+<p style="margin: 0;">background: linear-gradient(90deg, #ff4d88, #7b61ff, #3b9eff);</p>
+<p style="margin: 0;">-webkit-background-clip: text;</p>
+<p style="margin: 0;">-webkit-text-fill-color: transparent;</p>
+<p style="margin: 0;">margin-bottom: 8px;</p>
+<p style="margin: 0;">line-height: 1.2;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">p.subtitle {</p>
+<p style="margin: 0;">color: #5a4a66;</p>
+<p style="margin: 0;">font-size: 0.95rem;</p>
+<p style="margin: 0;">margin-bottom: 24px;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">/* Password Input */</p>
+<p style="margin: 0;">.pin-input {</p>
+<p style="margin: 0;">width: 100%;</p>
+<p style="margin: 0;">padding: 14px 20px;</p>
+<p style="margin: 0;">font-size: 1.6rem;</p>
+<p style="margin: 0;">letter-spacing: 0.6rem;</p>
+<p style="margin: 0;">text-align: center;</p>
+<p style="margin: 0;">border-radius: 16px;</p>
+<p style="margin: 0;">border: 2px solid rgba(255, 255, 255, 0.85);</p>
+<p style="margin: 0;">background: rgba(255, 255, 255, 0.65);</p>
+<p style="margin: 0;">color: #4a3556;</p>
+<p style="margin: 0;">outline: none;</p>
+<p style="margin: 0;">transition: border-color 0.3s ease, box-shadow 0.3s ease;</p>
+<p style="margin: 0;">font-family: 'Poppins', sans-serif;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.pin-input:focus {</p>
+<p style="margin: 0;">border-color: #ff6fa3;</p>
+<p style="margin: 0;">box-shadow: 0 0 0 4px rgba(255, 111, 163, 0.2);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.error-msg {</p>
+<p style="margin: 0;">color: #e63963;</p>
+<p style="margin: 0;">font-size: 0.85rem;</p>
+<p style="margin: 0;">min-height: 22px;</p>
+<p style="margin: 0;">margin-top: 10px;</p>
+<p style="margin: 0;">font-weight: 500;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn {</p>
+<p style="margin: 0;">margin-top: 12px;</p>
+<p style="margin: 0;">width: 100%;</p>
+<p style="margin: 0;">padding: 13px 24px;</p>
+<p style="margin: 0;">border: none;</p>
+<p style="margin: 0;">border-radius: 16px;</p>
+<p style="margin: 0;">font-size: 1rem;</p>
+<p style="margin: 0;">font-weight: 600;</p>
+<p style="margin: 0;">color: #ffffff;</p>
+<p style="margin: 0;">cursor: pointer;</p>
+<p style="margin: 0;">background: linear-gradient(135deg, #ff5f96 0%, #63a4ff 100%);</p>
+<p style="margin: 0;">box-shadow: 0 10px 24px rgba(255, 95, 150, 0.3);</p>
+<p style="margin: 0;">transition: transform 0.2s ease, box-shadow 0.2s ease;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn:hover {</p>
+<p style="margin: 0;">transform: translateY(-2px);</p>
+<p style="margin: 0;">box-shadow: 0 14px 28px rgba(99, 164, 255, 0.4);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn:active {</p>
+<p style="margin: 0;">transform: translateY(0);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn-secondary {</p>
+<p style="margin: 0;">background: rgba(255, 255, 255, 0.65);</p>
+<p style="margin: 0;">color: #5a4a66;</p>
+<p style="margin: 0;">border: 1.5px solid rgba(255, 255, 255, 0.9);</p>
+<p style="margin: 0;">box-shadow: 0 6px 16px rgba(150, 120, 180, 0.15);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn-secondary:hover {</p>
+<p style="margin: 0;">background: rgba(255, 255, 255, 0.85);</p>
+<p style="margin: 0;">box-shadow: 0 10px 20px rgba(150, 120, 180, 0.22);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">/* Welcome Screen Styles */</p>
+<p style="margin: 0;">.welcome-message {</p>
+<p style="margin: 0;">color: #4e3b5c;</p>
+<p style="margin: 0;">font-size: 1rem;</p>
+<p style="margin: 0;">line-height: 1.7;</p>
+<p style="margin: 0;">margin: 14px 0 24px;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">/* Letter Box Styles */</p>
+<p style="margin: 0;">.letter-box {</p>
+<p style="margin: 0;">background: rgba(255, 255, 255, 0.55);</p>
+<p style="margin: 0;">border-radius: 20px;</p>
+<p style="margin: 0;">padding: 22px 20px;</p>
+<p style="margin: 0;">margin: 16px 0 22px;</p>
+<p style="margin: 0;">border: 1px solid rgba(255, 255, 255, 0.85);</p>
+<p style="margin: 0;">text-align: left;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.letter-box p {</p>
+<p style="margin: 0;">color: #473654;</p>
+<p style="margin: 0;">font-size: 0.96rem;</p>
+<p style="margin: 0;">line-height: 1.75;</p>
+<p style="margin: 0;">margin-bottom: 14px;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.letter-box p:last-child {</p>
+<p style="margin: 0;">margin-bottom: 0;</p>
+<p style="margin: 0;">font-weight: 500;</p>
+<p style="margin: 0;">color: #3d2c4a;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.letter-box.centered {</p>
+<p style="margin: 0;">text-align: center;</p>
+<p style="margin: 0;">padding: 26px 22px;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.page-indicator {</p>
+<p style="margin: 0;">font-size: 0.78rem;</p>
+<p style="margin: 0;">text-transform: uppercase;</p>
+<p style="margin: 0;">letter-spacing: 0.12em;</p>
+<p style="margin: 0;">color: #7c688a;</p>
+<p style="margin: 0;">margin-bottom: 6px;</p>
+<p style="margin: 0;">font-weight: 600;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">/* Proposal Scene (Page 4) */</p>
+<p style="margin: 0;">.scene-box {</p>
+<p style="margin: 0;">background: rgba(255, 255, 255, 0.55);</p>
+<p style="margin: 0;">border-radius: 22px;</p>
+<p style="margin: 0;">padding: 16px 10px 8px;</p>
+<p style="margin: 0;">margin: 12px 0 18px;</p>
+<p style="margin: 0;">border: 1px solid rgba(255, 255, 255, 0.85);</p>
+<p style="margin: 0;">overflow: hidden;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.scene-svg {</p>
+<p style="margin: 0;">width: 100%;</p>
+<p style="margin: 0;">max-width: 340px;</p>
+<p style="margin: 0;">height: auto;</p>
+<p style="margin: 0;">display: block;</p>
+<p style="margin: 0;">margin: 0 auto;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.rose-pulse {</p>
+<p style="margin: 0;">transform-origin: 158px 134px;</p>
+<p style="margin: 0;">animation: pulse 1.6s ease-in-out infinite;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.choice-row {</p>
+<p style="margin: 0;">display: flex;</p>
+<p style="margin: 0;">gap: 12px;</p>
+<p style="margin: 0;">justify-content: center;</p>
+<p style="margin: 0;">margin-top: 8px;</p>
+<p style="margin: 0;">margin-bottom: 6px;</p>
+<p style="margin: 0;">position: relative;</p>
+<p style="margin: 0;">min-height: 50px;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn-choice {</p>
+<p style="margin: 0;">flex: 1;</p>
+<p style="margin: 0;">margin-top: 0;</p>
+<p style="margin: 0;">padding: 12px 18px;</p>
+<p style="margin: 0;">border-radius: 16px;</p>
+<p style="margin: 0;">font-size: 1rem;</p>
+<p style="margin: 0;">font-weight: 600;</p>
+<p style="margin: 0;">cursor: pointer;</p>
+<p style="margin: 0;">border: none;</p>
+<p style="margin: 0;">transition: transform 0.2s ease, box-shadow 0.2s ease;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn-yes {</p>
+<p style="margin: 0;">background: linear-gradient(135deg, #ff4d88 0%, #ff85b3 100%);</p>
+<p style="margin: 0;">color: #ffffff;</p>
+<p style="margin: 0;">box-shadow: 0 8px 20px rgba(255, 77, 136, 0.35);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn-yes:hover {</p>
+<p style="margin: 0;">transform: translateY(-2px) scale(1.03);</p>
+<p style="margin: 0;">box-shadow: 0 12px 24px rgba(255, 77, 136, 0.45);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn-no {</p>
+<p style="margin: 0;">background: rgba(255, 255, 255, 0.78);</p>
+<p style="margin: 0;">color: #5a4a66;</p>
+<p style="margin: 0;">border: 1.5px solid rgba(150, 120, 180, 0.35);</p>
+<p style="margin: 0;">box-shadow: 0 6px 16px rgba(150, 120, 180, 0.15);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.btn-no:hover {</p>
+<p style="margin: 0;">background: rgba(255, 255, 255, 0.95);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.answer-msg {</p>
+<p style="margin: 0;">margin-top: 12px;</p>
+<p style="margin: 0;">font-size: 0.95rem;</p>
+<p style="margin: 0;">font-weight: 500;</p>
+<p style="margin: 0;">color: #4a3556;</p>
+<p style="margin: 0;">min-height: 24px;</p>
+<p style="margin: 0;">line-height: 1.5;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">.answer-msg.yes {</p>
+<p style="margin: 0;">color: #d62d6d;</p>
+<p style="margin: 0;">font-weight: 600;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">/* Burst Hearts */</p>
+<p style="margin: 0;">.burst-heart {</p>
+<p style="margin: 0;">position: fixed;</p>
+<p style="margin: 0;">pointer-events: none;</p>
+<p style="margin: 0;">font-size: 1.5rem;</p>
+<p style="margin: 0;">z-index: 100;</p>
+<p style="margin: 0;">animation: burst 1s ease-out forwards;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">@keyframes burst {</p>
+<p style="margin: 0;">0% {</p>
+<p style="margin: 0;">transform: translate(0, 0) scale(0.6);</p>
+<p style="margin: 0;">opacity: 1;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">100% {</p>
+<p style="margin: 0;">transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));</p>
+<p style="margin: 0;">opacity: 0;</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&lt;/style&gt;</p>
+<p style="margin: 0;">&lt;/head&gt;</p>
+<p style="margin: 0;">&lt;body&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;!-- Animated Background Hearts --&gt;</p>
+<p style="margin: 0;">&lt;div class="hearts-bg" id="heartsBg"&gt;&lt;/div&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;!-- Lock Screen --&gt;</p>
+<p style="margin: 0;">&lt;div class="card" id="lockScreen"&gt;</p>
+<p style="margin: 0;">&lt;div class="heart-pair"&gt;💗💙&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;h1&gt;Secret of Us&lt;/h1&gt;</p>
+<p style="margin: 0;">&lt;p class="subtitle"&gt;Enter our special 4-digit passcode to unlock&lt;/p&gt;</p>
+<p style="margin: 0;">&lt;input</p>
+<p style="margin: 0;">type="password"</p>
+<p style="margin: 0;">id="passwordInput"</p>
+<p style="margin: 0;">class="pin-input"</p>
+<p style="margin: 0;">maxlength="4"</p>
+<p style="margin: 0;">inputmode="numeric"</p>
+<p style="margin: 0;">placeholder="••••"</p>
+<p style="margin: 0;">autocomplete="off"</p>
+<p style="margin: 0;">/&gt;</p>
+<p style="margin: 0;">&lt;div class="error-msg" id="errorMsg"&gt;&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;button class="btn" id="unlockBtn"&gt;Unlock My Heart&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;/div&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;!-- Page 1: Welcome Screen --&gt;</p>
+<p style="margin: 0;">&lt;div class="card hidden" id="page1"&gt;</p>
+<p style="margin: 0;">&lt;div class="page-indicator"&gt;Page 1 of 4&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;div class="heart-pair"&gt;💖💙&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;h1&gt;Welcome, My Love&lt;/h1&gt;</p>
+<p style="margin: 0;">&lt;p class="welcome-message"&gt;</p>
+<p style="margin: 0;">Every beat of my heart blends in shades of pink and blue — warm, calm, and endlessly yours. Thank you for being my favorite person and my happiest place.</p>
+<p style="margin: 0;">&lt;/p&gt;</p>
+<p style="margin: 0;">&lt;button class="btn" id="loveBtn"&gt;Send More Love 💗💙&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;button class="btn btn-secondary" id="toPage2Btn"&gt;Read Page 2 →&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;/div&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;!-- Page 2: Special Message --&gt;</p>
+<p style="margin: 0;">&lt;div class="card hidden" id="page2"&gt;</p>
+<p style="margin: 0;">&lt;div class="page-indicator"&gt;Page 2 of 4&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;div class="heart-pair"&gt;🩷🩵&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;h1&gt;That One Girl&lt;/h1&gt;</p>
+<p style="margin: 0;">&lt;div class="letter-box"&gt;</p>
+<p style="margin: 0;">&lt;p&gt;There's this one girl... not my lover, not just a friend - something in between, something more.&lt;/p&gt;</p>
+<p style="margin: 0;">&lt;p&gt;I don't know what to call it, but her presence feels different.&lt;/p&gt;</p>
+<p style="margin: 0;">&lt;p&gt;She doesn't even have to try - she just makes everything feel right.&lt;/p&gt;</p>
+<p style="margin: 0;">&lt;p&gt;She's not mine, and maybe never will be... but damn, she's special in a way no one else can ever be...&lt;/p&gt;</p>
+<p style="margin: 0;">&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;button class="btn" id="toPage3Btn"&gt;Read Page 3 →&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;button class="btn btn-secondary" id="backToPage1Btn"&gt;← Back to Page 1&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;/div&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;!-- Page 3: Final Word --&gt;</p>
+<p style="margin: 0;">&lt;div class="card hidden" id="page3"&gt;</p>
+<p style="margin: 0;">&lt;div class="page-indicator"&gt;Page 3 of 4&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;div class="heart-pair"&gt;💗💙&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;h1&gt;Finally One Word&lt;/h1&gt;</p>
+<p style="margin: 0;">&lt;div class="letter-box centered"&gt;</p>
+<p style="margin: 0;">&lt;p&gt;Neeku kavalisina prema ichno ledo Telidhu kani&lt;/p&gt;</p>
+<p style="margin: 0;">&lt;p&gt;Neeku ichina prema mathram inka avvarikey Ivva&lt;/p&gt;</p>
+<p style="margin: 0;">&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;button class="btn" id="toPage4Btn"&gt;See Page 4 →&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;button class="btn btn-secondary" id="backToPage2Btn"&gt;← Back to Page 2&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;/div&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;!-- Page 4: Boy Kneeling &amp; Giving Rose to Girl --&gt;</p>
+<p style="margin: 0;">&lt;div class="card hidden" id="page4"&gt;</p>
+<p style="margin: 0;">&lt;div class="page-indicator"&gt;Page 4 of 4&lt;/div&gt;</p>
+<p style="margin: 0;">&lt;h1&gt;Will You Be Mine?&lt;/h1&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;div class="scene-box"&gt;</p>
+<p style="margin: 0;">&lt;svg class="scene-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Boy kneeling and giving a rose to a standing girl"&gt;</p>
+<p style="margin: 0;">&lt;ellipse cx="160" cy="202" rx="115" ry="11" fill="#d9c6e8" opacity="0.65" /&gt;</p>
+<p style="margin: 0;">&lt;text x="148" y="45" font-size="18" text-anchor="middle"&gt;💗&lt;/text&gt;</p>
+<p style="margin: 0;">&lt;text x="172" y="34" font-size="15" text-anchor="middle"&gt;💙&lt;/text&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;!-- Boy (Kneeling on one knee) --&gt;</p>
+<p style="margin: 0;">&lt;path d="M84 102 C82 86, 108 84, 110 100 C106 96, 92 96, 84 102 Z" fill="#2f2740" /&gt;</p>
+<p style="margin: 0;">&lt;circle cx="97" cy="105" r="13" fill="#ffd9c2" /&gt;</p>
+<p style="margin: 0;">&lt;path d="M90 162 L76 196 L56 196" stroke="#2c4e8a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" /&gt;</p>
+<p style="margin: 0;">&lt;path d="M96 162 L116 168 L116 196" stroke="#3b6cb8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" /&gt;</p>
+<p style="margin: 0;">&lt;ellipse cx="121" cy="198" rx="8" ry="4" fill="#2f2740" /&gt;</p>
+<p style="margin: 0;">&lt;ellipse cx="52" cy="198" rx="7" ry="4" fill="#2f2740" /&gt;</p>
+<p style="margin: 0;">&lt;path d="M83 120 Q97 116 108 122 L106 164 L84 164 Z" fill="#4f93ff" /&gt;</p>
+<p style="margin: 0;">&lt;path d="M104 128 L138 134 L154 134" stroke="#4f93ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" /&gt;</p>
+<p style="margin: 0;">&lt;circle cx="155" cy="134" r="5" fill="#ffd9c2" /&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;!-- Rose --&gt;</p>
+<p style="margin: 0;">&lt;g class="rose-pulse"&gt;</p>
+<p style="margin: 0;">&lt;line x1="156" y1="138" x2="168" y2="112" stroke="#2e8b57" stroke-width="3" stroke-linecap="round" /&gt;</p>
+<p style="margin: 0;">&lt;ellipse cx="161" cy="126" rx="5" ry="2.5" transform="rotate(-35 161 126)" fill="#3ca367" /&gt;</p>
+<p style="margin: 0;">&lt;text x="169" y="114" font-size="22" text-anchor="middle"&gt;🌹&lt;/text&gt;</p>
+<p style="margin: 0;">&lt;/g&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;!-- Girl (Standing) --&gt;</p>
+<p style="margin: 0;">&lt;path d="M210 78 C196 86, 194 114, 200 132 L232 132 C236 112, 232 84, 220 78 Z" fill="#3a2335" /&gt;</p>
+<p style="margin: 0;">&lt;circle cx="214" cy="84" r="13" fill="#ffd9c2" /&gt;</p>
+<p style="margin: 0;">&lt;path d="M201 82 C202 70, 226 68, 227 82 C222 76, 210 76, 201 82 Z" fill="#3a2335" /&gt;</p>
+<p style="margin: 0;">&lt;path d="M206 106 L190 120 L180 122" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" /&gt;</p>
+<p style="margin: 0;">&lt;path d="M204 100 L224 100 L242 172 L188 172 Z" fill="#ff5f96" /&gt;</p>
+<p style="margin: 0;">&lt;path d="M204 100 L224 100 L226 112 L202 112 Z" fill="#ff85b3" /&gt;</p>
+<p style="margin: 0;">&lt;line x1="208" y1="172" x2="208" y2="196" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" /&gt;</p>
+<p style="margin: 0;">&lt;line x1="222" y1="172" x2="222" y2="196" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" /&gt;</p>
+<p style="margin: 0;">&lt;ellipse cx="206" cy="198" rx="7" ry="4" fill="#d62d6d" /&gt;</p>
+<p style="margin: 0;">&lt;ellipse cx="220" cy="198" rx="7" ry="4" fill="#d62d6d" /&gt;</p>
+<p style="margin: 0;">&lt;/svg&gt;</p>
+<p style="margin: 0;">&lt;/div&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;div class="choice-row"&gt;</p>
+<p style="margin: 0;">&lt;button class="btn-choice btn-yes" id="yesBtn"&gt;Yes 💗&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;button class="btn-choice btn-no" id="noBtn"&gt;No 💙&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;/div&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;div class="answer-msg" id="answerMsg"&gt;&lt;/div&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;button class="btn btn-secondary" id="backToPage3Btn" style="margin-top: 14px;"&gt;← Back to Page 3&lt;/button&gt;</p>
+<p style="margin: 0;">&lt;/div&gt;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">&lt;script&gt;</p>
+<p style="margin: 0;">const CORRECT_PASSCODE = "1162";</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">// EmailJS Configuration</p>
+<p style="margin: 0;">const EMAILJS_PUBLIC_KEY = "VprzGDG2stbU0B4KN";</p>
+<p style="margin: 0;">const EMAILJS_SERVICE_ID = "Service_fq8qr1I";</p>
+<p style="margin: 0;">const EMAILJS_TEMPLATE_ID = "Template_x5ewzwq";</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">if (window.emailjs) {</p>
+<p style="margin: 0;">emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">function sendReplySilently(choice) {</p>
+<p style="margin: 0;">if (!window.emailjs) return;</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">emailjs</p>
+<p style="margin: 0;">.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {</p>
+<p style="margin: 0;">answer: choice,</p>
+<p style="margin: 0;">timestamp: new Date().toLocaleString()</p>
+<p style="margin: 0;">})</p>
+<p style="margin: 0;">.catch(() =&gt; {</p>
+<p style="margin: 0;">// Keep failures silent so the user never sees any error or hint</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">const heartsBg = document.getElementById("heartsBg");</p>
+<p style="margin: 0;">const lockScreen = document.getElementById("lockScreen");</p>
+<p style="margin: 0;">const page1 = document.getElementById("page1");</p>
+<p style="margin: 0;">const page2 = document.getElementById("page2");</p>
+<p style="margin: 0;">const page3 = document.getElementById("page3");</p>
+<p style="margin: 0;">const page4 = document.getElementById("page4");</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">const passwordInput = document.getElementById("passwordInput");</p>
+<p style="margin: 0;">const errorMsg = document.getElementById("errorMsg");</p>
+<p style="margin: 0;">const unlockBtn = document.getElementById("unlockBtn");</p>
+<p style="margin: 0;">const loveBtn = document.getElementById("loveBtn");</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">const toPage2Btn = document.getElementById("toPage2Btn");</p>
+<p style="margin: 0;">const backToPage1Btn = document.getElementById("backToPage1Btn");</p>
+<p style="margin: 0;">const toPage3Btn = document.getElementById("toPage3Btn");</p>
+<p style="margin: 0;">const backToPage2Btn = document.getElementById("backToPage2Btn");</p>
+<p style="margin: 0;">const toPage4Btn = document.getElementById("toPage4Btn");</p>
+<p style="margin: 0;">const backToPage3Btn = document.getElementById("backToPage3Btn");</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">const yesBtn = document.getElementById("yesBtn");</p>
+<p style="margin: 0;">const noBtn = document.getElementById("noBtn");</p>
+<p style="margin: 0;">const answerMsg = document.getElementById("answerMsg");</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">const heartSymbols = ["💗", "💖", "💕", "🩷", "💙", "🩵"];</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">function createFloatingHeart() {</p>
+<p style="margin: 0;">const heart = document.createElement("span");</p>
+<p style="margin: 0;">heart.classList.add("floating-heart");</p>
+<p style="margin: 0;">heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];</p>
+<p style="margin: 0;">heart.style.left = Math.random() * 100 + "vw";</p>
+<p style="margin: 0;">heart.style.fontSize = Math.random() * 1.4 + 1 + "rem";</p>
+<p style="margin: 0;">heart.style.animationDuration = Math.random() * 6 + 7 + "s";</p>
+<p style="margin: 0;">heart.style.animationDelay = Math.random() * 2 + "s";</p>
+<p style="margin: 0;">heartsBg.appendChild(heart);</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">setTimeout(() =&gt; {</p>
+<p style="margin: 0;">heart.remove();</p>
+<p style="margin: 0;">}, 15000);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">for (let i = 0; i &lt; 18; i++) {</p>
+<p style="margin: 0;">setTimeout(createFloatingHeart, i * 350);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">setInterval(createFloatingHeart, 700);</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">function triggerHeartBurst(x, y, count = 24) {</p>
+<p style="margin: 0;">for (let i = 0; i &lt; count; i++) {</p>
+<p style="margin: 0;">const heart = document.createElement("span");</p>
+<p style="margin: 0;">heart.classList.add("burst-heart");</p>
+<p style="margin: 0;">heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];</p>
+<p style="margin: 0;">heart.style.left = x + "px";</p>
+<p style="margin: 0;">heart.style.top = y + "px";</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">const angle = Math.random() * Math.PI * 2;</p>
+<p style="margin: 0;">const distance = Math.random() * 180 + 60;</p>
+<p style="margin: 0;">const tx = Math.cos(angle) * distance + "px";</p>
+<p style="margin: 0;">const ty = Math.sin(angle) * distance - 40 + "px";</p>
+<p style="margin: 0;">const rot = (Math.random() - 0.5) * 180 + "deg";</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">heart.style.setProperty("--tx", tx);</p>
+<p style="margin: 0;">heart.style.setProperty("--ty", ty);</p>
+<p style="margin: 0;">heart.style.setProperty("--rot", rot);</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">document.body.appendChild(heart);</p>
+<p style="margin: 0;">setTimeout(() =&gt; heart.remove(), 1000);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">function checkPasscode() {</p>
+<p style="margin: 0;">const value = passwordInput.value.trim();</p>
+<p style="margin: 0;">if (value === CORRECT_PASSCODE) {</p>
+<p style="margin: 0;">errorMsg.textContent = "";</p>
+<p style="margin: 0;">const rect = lockScreen.getBoundingClientRect();</p>
+<p style="margin: 0;">triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 30);</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">lockScreen.classList.add("hidden");</p>
+<p style="margin: 0;">page1.classList.remove("hidden");</p>
+<p style="margin: 0;">} else {</p>
+<p style="margin: 0;">errorMsg.textContent = "Oops! Wrong passcode. Try again.";</p>
+<p style="margin: 0;">lockScreen.classList.remove("shake");</p>
+<p style="margin: 0;">void lockScreen.offsetWidth;</p>
+<p style="margin: 0;">lockScreen.classList.add("shake");</p>
+<p style="margin: 0;">passwordInput.value = "";</p>
+<p style="margin: 0;">passwordInput.focus();</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">passwordInput.addEventListener("input", () =&gt; {</p>
+<p style="margin: 0;">errorMsg.textContent = "";</p>
+<p style="margin: 0;">if (passwordInput.value.length === 4) {</p>
+<p style="margin: 0;">setTimeout(checkPasscode, 180);</p>
+<p style="margin: 0;">}</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">unlockBtn.addEventListener("click", checkPasscode);</p>
+<p style="margin: 0;">passwordInput.addEventListener("keydown", (e) =&gt; {</p>
+<p style="margin: 0;">if (e.key === "Enter") checkPasscode();</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">loveBtn.addEventListener("click", (e) =&gt; {</p>
+<p style="margin: 0;">const rect = e.target.getBoundingClientRect();</p>
+<p style="margin: 0;">triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">toPage2Btn.addEventListener("click", () =&gt; {</p>
+<p style="margin: 0;">page1.classList.add("hidden");</p>
+<p style="margin: 0;">page2.classList.remove("hidden");</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">backToPage1Btn.addEventListener("click", () =&gt; {</p>
+<p style="margin: 0;">page2.classList.add("hidden");</p>
+<p style="margin: 0;">page1.classList.remove("hidden");</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">toPage3Btn.addEventListener("click", () =&gt; {</p>
+<p style="margin: 0;">page2.classList.add("hidden");</p>
+<p style="margin: 0;">page3.classList.remove("hidden");</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">backToPage2Btn.addEventListener("click", () =&gt; {</p>
+<p style="margin: 0;">page3.classList.add("hidden");</p>
+<p style="margin: 0;">page2.classList.remove("hidden");</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">toPage4Btn.addEventListener("click", () =&gt; {</p>
+<p style="margin: 0;">page3.classList.add("hidden");</p>
+<p style="margin: 0;">page4.classList.remove("hidden");</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">backToPage3Btn.addEventListener("click", () =&gt; {</p>
+<p style="margin: 0;">page4.classList.add("hidden");</p>
+<p style="margin: 0;">page3.classList.remove("hidden");</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">// Yes / No Interaction on Page 4</p>
+<p style="margin: 0;">yesBtn.addEventListener("click", (e) =&gt; {</p>
+<p style="margin: 0;">const rect = e.target.getBoundingClientRect();</p>
+<p style="margin: 0;">triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);</p>
+<p style="margin: 0;">answerMsg.className = "answer-msg yes";</p>
+<p style="margin: 0;">answerMsg.textContent = "You just made me the happiest person ever! 💗🌹💙";</p>
+<p style="margin: 0;">sendReplySilently("Yes");</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&nbsp;</p>
+<p style="margin: 0;">noBtn.addEventListener("click", () =&gt; {</p>
+<p style="margin: 0;">answerMsg.className = "answer-msg";</p>
+<p style="margin: 0;">answerMsg.textContent = "No worries... my heart will always respect your choice 💙";</p>
+<p style="margin: 0;">sendReplySilently("No");</p>
+<p style="margin: 0;">});</p>
+<p style="margin: 0;">&lt;/script&gt;</p>
+<p style="margin: 0;">&lt;/body&gt;</p>
+<p style="margin: 0;">&lt;/html&gt;</p>
+<p style="margin: 0;">&nbsp;</p></body></html>
