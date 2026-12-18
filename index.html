@@ -1,1279 +1,619 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-<title>Forever Yours</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-<style>
-
-* {
-
-box-sizing: border-box;
-
-margin: 0;
-
-padding: 0;
-
-}
-
- 
-
-body {
-
-min-height: 100vh;
-
-display: flex;
-
-justify-content: center;
-
-align-items: center;
-
-font-family: 'Poppins', sans-serif;
-
-background: linear-gradient(135deg, #ffe4ec 0%, #f8d4e8 35%, #d6ebff 70%, #c2e0ff 100%);
-
-overflow-x: hidden;
-
-position: relative;
-
-padding: 20px;
-
-}
-
- 
-
-/* Floating Background Hearts */
-
-.hearts-bg {
-
-position: fixed;
-
-inset: 0;
-
-pointer-events: none;
-
-overflow: hidden;
-
-z-index: 0;
-
-}
-
- 
-
-.floating-heart {
-
-position: absolute;
-
-bottom: -60px;
-
-animation: floatUp linear infinite;
-
-opacity: 0.7;
-
-user-select: none;
-
-filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
-
-}
-
- 
-
-@keyframes floatUp {
-
-0% {
-
-transform: translateY(0) rotate(0deg) scale(0.8);
-
-opacity: 0;
-
-}
-
-15% {
-
-opacity: 0.8;
-
-}
-
-85% {
-
-opacity: 0.8;
-
-}
-
-100% {
-
-transform: translateY(-115vh) rotate(360deg) scale(1.2);
-
-opacity: 0;
-
-}
-
-}
-
- 
-
-/* Glassmorphic Card */
-
-.card {
-
-position: relative;
-
-z-index: 10;
-
-width: 100%;
-
-max-width: 440px;
-
-padding: 36px 28px;
-
-border-radius: 28px;
-
-background: rgba(255, 255, 255, 0.48);
-
-backdrop-filter: blur(18px);
-
--webkit-backdrop-filter: blur(18px);
-
-border: 1.5px solid rgba(255, 255, 255, 0.78);
-
-box-shadow: 0 20px 50px rgba(180, 120, 180, 0.25);
-
-text-align: center;
-
-animation: fadeIn 0.6s ease forwards;
-
-}
-
- 
-
-.card.hidden {
-
-display: none;
-
-}
-
- 
-
-@keyframes fadeIn {
-
-from {
-
-opacity: 0;
-
-transform: translateY(14px) scale(0.96);
-
-}
-
-to {
-
-opacity: 1;
-
-transform: translateY(0) scale(1);
-
-}
-
-}
-
- 
-
-.card.shake {
-
-animation: shake 0.45s ease-in-out;
-
-}
-
- 
-
-@keyframes shake {
-
-0%, 100% { transform: translateX(0); }
-
-20% { transform: translateX(-10px); }
-
-40% { transform: translateX(10px); }
-
-60% { transform: translateX(-7px); }
-
-80% { transform: translateX(7px); }
-
-}
-
- 
-
-.heart-pair {
-
-font-size: 2.5rem;
-
-margin-bottom: 8px;
-
-display: inline-block;
-
-animation: pulse 1.8s ease-in-out infinite;
-
-}
-
- 
-
-@keyframes pulse {
-
-0%, 100% { transform: scale(1); }
-
-50% { transform: scale(1.12); }
-
-}
-
- 
-
-h1 {
-
-font-family: 'Great Vibes', cursive;
-
-font-size: 2.7rem;
-
-background: linear-gradient(90deg, #ff4d88, #7b61ff, #3b9eff);
-
--webkit-background-clip: text;
-
--webkit-text-fill-color: transparent;
-
-margin-bottom: 8px;
-
-line-height: 1.2;
-
-}
-
- 
-
-p.subtitle {
-
-color: #5a4a66;
-
-font-size: 0.95rem;
-
-margin-bottom: 24px;
-
-}
-
- 
-
-/* Password Input */
-
-.pin-input {
-
-width: 100%;
-
-padding: 14px 20px;
-
-font-size: 1.6rem;
-
-letter-spacing: 0.6rem;
-
-text-align: center;
-
-border-radius: 16px;
-
-border: 2px solid rgba(255, 255, 255, 0.85);
-
-background: rgba(255, 255, 255, 0.65);
-
-color: #4a3556;
-
-outline: none;
-
-transition: border-color 0.3s ease, box-shadow 0.3s ease;
-
-font-family: 'Poppins', sans-serif;
-
-}
-
- 
-
-.pin-input:focus {
-
-border-color: #ff6fa3;
-
-box-shadow: 0 0 0 4px rgba(255, 111, 163, 0.2);
-
-}
-
- 
-
-.error-msg {
-
-color: #e63963;
-
-font-size: 0.85rem;
-
-min-height: 22px;
-
-margin-top: 10px;
-
-font-weight: 500;
-
-}
-
- 
-
-.btn {
-
-margin-top: 12px;
-
-width: 100%;
-
-padding: 13px 24px;
-
-border: none;
-
-border-radius: 16px;
-
-font-size: 1rem;
-
-font-weight: 600;
-
-color: #ffffff;
-
-cursor: pointer;
-
-background: linear-gradient(135deg, #ff5f96 0%, #63a4ff 100%);
-
-box-shadow: 0 10px 24px rgba(255, 95, 150, 0.3);
-
-transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-}
-
- 
-
-.btn:hover {
-
-transform: translateY(-2px);
-
-box-shadow: 0 14px 28px rgba(99, 164, 255, 0.4);
-
-}
-
- 
-
-.btn:active {
-
-transform: translateY(0);
-
-}
-
- 
-
-.btn-secondary {
-
-background: rgba(255, 255, 255, 0.65);
-
-color: #5a4a66;
-
-border: 1.5px solid rgba(255, 255, 255, 0.9);
-
-box-shadow: 0 6px 16px rgba(150, 120, 180, 0.15);
-
-}
-
- 
-
-.btn-secondary:hover {
-
-background: rgba(255, 255, 255, 0.85);
-
-box-shadow: 0 10px 20px rgba(150, 120, 180, 0.22);
-
-}
-
- 
-
-/* Welcome Screen Styles */
-
-.welcome-message {
-
-color: #4e3b5c;
-
-font-size: 1rem;
-
-line-height: 1.7;
-
-margin: 14px 0 24px;
-
-}
-
- 
-
-/* Letter Box Styles */
-
-.letter-box {
-
-background: rgba(255, 255, 255, 0.55);
-
-border-radius: 20px;
-
-padding: 22px 20px;
-
-margin: 16px 0 22px;
-
-border: 1px solid rgba(255, 255, 255, 0.85);
-
-text-align: left;
-
-}
-
- 
-
-.letter-box p {
-
-color: #473654;
-
-font-size: 0.96rem;
-
-line-height: 1.75;
-
-margin-bottom: 14px;
-
-}
-
- 
-
-.letter-box p:last-child {
-
-margin-bottom: 0;
-
-font-weight: 500;
-
-color: #3d2c4a;
-
-}
-
- 
-
-.letter-box.centered {
-
-text-align: center;
-
-padding: 26px 22px;
-
-}
-
- 
-
-.page-indicator {
-
-font-size: 0.78rem;
-
-text-transform: uppercase;
-
-letter-spacing: 0.12em;
-
-color: #7c688a;
-
-margin-bottom: 6px;
-
-font-weight: 600;
-
-}
-
- 
-
-/* Proposal Scene (Page 4) */
-
-.scene-box {
-
-background: rgba(255, 255, 255, 0.55);
-
-border-radius: 22px;
-
-padding: 16px 10px 8px;
-
-margin: 12px 0 18px;
-
-border: 1px solid rgba(255, 255, 255, 0.85);
-
-overflow: hidden;
-
-}
-
- 
-
-.scene-svg {
-
-width: 100%;
-
-max-width: 340px;
-
-height: auto;
-
-display: block;
-
-margin: 0 auto;
-
-}
-
- 
-
-.rose-pulse {
-
-transform-origin: 158px 134px;
-
-animation: pulse 1.6s ease-in-out infinite;
-
-}
-
- 
-
-.choice-row {
-
-display: flex;
-
-gap: 12px;
-
-justify-content: center;
-
-margin-top: 8px;
-
-margin-bottom: 6px;
-
-position: relative;
-
-min-height: 50px;
-
-}
-
- 
-
-.btn-choice {
-
-flex: 1;
-
-margin-top: 0;
-
-padding: 12px 18px;
-
-border-radius: 16px;
-
-font-size: 1rem;
-
-font-weight: 600;
-
-cursor: pointer;
-
-border: none;
-
-transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-}
-
- 
-
-.btn-yes {
-
-background: linear-gradient(135deg, #ff4d88 0%, #ff85b3 100%);
-
-color: #ffffff;
-
-box-shadow: 0 8px 20px rgba(255, 77, 136, 0.35);
-
-}
-
- 
-
-.btn-yes:hover {
-
-transform: translateY(-2px) scale(1.03);
-
-box-shadow: 0 12px 24px rgba(255, 77, 136, 0.45);
-
-}
-
- 
-
-.btn-no {
-
-background: rgba(255, 255, 255, 0.78);
-
-color: #5a4a66;
-
-border: 1.5px solid rgba(150, 120, 180, 0.35);
-
-box-shadow: 0 6px 16px rgba(150, 120, 180, 0.15);
-
-}
-
- 
-
-.btn-no:hover {
-
-background: rgba(255, 255, 255, 0.95);
-
-}
-
- 
-
-.answer-msg {
-
-margin-top: 12px;
-
-font-size: 0.95rem;
-
-font-weight: 500;
-
-color: #4a3556;
-
-min-height: 24px;
-
-line-height: 1.5;
-
-}
-
- 
-
-.answer-msg.yes {
-
-color: #d62d6d;
-
-font-weight: 600;
-
-}
-
- 
-
-/* Burst Hearts */
-
-.burst-heart {
-
-position: fixed;
-
-pointer-events: none;
-
-font-size: 1.5rem;
-
-z-index: 100;
-
-animation: burst 1s ease-out forwards;
-
-}
-
- 
-
-@keyframes burst {
-
-0% {
-
-transform: translate(0, 0) scale(0.6);
-
-opacity: 1;
-
-}
-
-100% {
-
-transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
-
-opacity: 0;
-
-}
-
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forever Yours</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec 0%, #f8d4e8 35%, #d6ebff 70%, #c2e0ff 100%);
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Floating Background Hearts */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -60px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      user-select: none;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-115vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Glassmorphic Card */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 28px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 20px 50px rgba(180, 120, 180, 0.25);
+      text-align: center;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card.shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .heart-pair {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.7rem;
+      background: linear-gradient(90deg, #ff4d88, #7b61ff, #3b9eff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    p.subtitle {
+      color: #5a4a66;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    /* Password Input */
+    .pin-input {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.6rem;
+      letter-spacing: 0.6rem;
+      text-align: center;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.65);
+      color: #4a3556;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .pin-input:focus {
+      border-color: #ff6fa3;
+      box-shadow: 0 0 0 4px rgba(255, 111, 163, 0.2);
+    }
+
+    .error-msg {
+      color: #e63963;
+      font-size: 0.85rem;
+      min-height: 22px;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    .btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff5f96 0%, #63a4ff 100%);
+      box-shadow: 0 10px 24px rgba(255, 95, 150, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(99, 164, 255, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.65);
+      color: #5a4a66;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 16px rgba(150, 120, 180, 0.15);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 20px rgba(150, 120, 180, 0.22);
+    }
+
+    /* Welcome Screen Styles */
+    .welcome-message {
+      color: #4e3b5c;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin: 14px 0 24px;
+    }
+
+    /* Letter Box Styles */
+    .letter-box {
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin: 16px 0 22px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      text-align: left;
+    }
+
+    .letter-box p {
+      color: #473654;
+      font-size: 0.96rem;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .letter-box p:last-child {
+      margin-bottom: 0;
+      font-weight: 500;
+      color: #3d2c4a;
+    }
+
+    .letter-box.centered {
+      text-align: center;
+      padding: 26px 22px;
+    }
+
+    .page-indicator {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #7c688a;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    /* Proposal Scene (Page 4) */
+    .scene-box {
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 22px;
+      padding: 16px 10px 8px;
+      margin: 12px 0 18px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+    }
+
+    .scene-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .rose-pulse {
+      transform-origin: 158px 134px;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    .choice-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+      margin-bottom: 6px;
+      position: relative;
+      min-height: 50px;
+    }
+
+    .btn-choice {
+      flex: 1;
+      margin-top: 0;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff4d88 0%, #ff85b3 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(255, 77, 136, 0.35);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(255, 77, 136, 0.45);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.78);
+      color: #5a4a66;
+      border: 1.5px solid rgba(150, 120, 180, 0.35);
+      box-shadow: 0 6px 16px rgba(150, 120, 180, 0.15);
+    }
+
+    .btn-no:hover {
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .answer-msg {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #4a3556;
+      min-height: 24px;
+      line-height: 1.5;
+    }
+
+    .answer-msg.yes {
+      color: #d62d6d;
+      font-weight: 600;
+    }
+
+    /* Burst Hearts */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.5rem;
+      z-index: 100;
+      animation: burst 1s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        transform: translate(0, 0) scale(0.6);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
- 
-
-<!-- Animated Background Hearts -->
-
-<div class="hearts-bg" id="heartsBg"></div>
-
- 
-
-<!-- Lock Screen -->
-
-<div class="card" id="lockScreen">
-
-<div class="heart-pair">💗💙</div>
-
-<h1>Secret of Us</h1>
-
-<p class="subtitle">Enter our special 4-digit passcode to unlock</p>
-
-<input
-
-type="password"
-
-id="passwordInput"
-
-class="pin-input"
-
-maxlength="4"
-
-inputmode="numeric"
-
-placeholder="••••"
-
-autocomplete="off"
-
-/>
-
-<div class="error-msg" id="errorMsg"></div>
-
-<button class="btn" id="unlockBtn">Unlock My Heart</button>
-
-</div>
-
- 
-
-<!-- Page 1: Welcome Screen -->
-
-<div class="card hidden" id="page1">
-
-<div class="page-indicator">Page 1 of 4</div>
-
-<div class="heart-pair">💖💙</div>
-
-<h1>Welcome, My Love</h1>
-
-<p class="welcome-message">
-
-Every beat of my heart blends in shades of pink and blue — warm, calm, and endlessly yours. Thank you for being my favorite person and my happiest place.
-
-</p>
-
-<button class="btn" id="loveBtn">Send More Love 💗💙</button>
-
-<button class="btn btn-secondary" id="toPage2Btn">Read Page 2 →</button>
-
-</div>
-
- 
-
-<!-- Page 2: Special Message -->
-
-<div class="card hidden" id="page2">
-
-<div class="page-indicator">Page 2 of 4</div>
-
-<div class="heart-pair">🩷🩵</div>
-
-<h1>That One Girl</h1>
-
-<div class="letter-box">
-
-<p>There's this one girl... not my lover, not just a friend - something in between, something more.</p>
-
-<p>I don't know what to call it, but her presence feels different.</p>
-
-<p>She doesn't even have to try - she just makes everything feel right.</p>
-
-<p>She's not mine, and maybe never will be... but damn, she's special in a way no one else can ever be...</p>
-
-</div>
-
-<button class="btn" id="toPage3Btn">Read Page 3 →</button>
-
-<button class="btn btn-secondary" id="backToPage1Btn">← Back to Page 1</button>
-
-</div>
-
- 
-
-<!-- Page 3: Final Word -->
-
-<div class="card hidden" id="page3">
-
-<div class="page-indicator">Page 3 of 4</div>
-
-<div class="heart-pair">💗💙</div>
-
-<h1>Finally One Word</h1>
-
-<div class="letter-box centered">
-
-<p>Neeku kavalisina prema ichno ledo Telidhu kani</p>
-
-<p>Neeku ichina prema mathram inka avvarikey Ivva</p>
-
-</div>
-
-<button class="btn" id="toPage4Btn">See Page 4 →</button>
-
-<button class="btn btn-secondary" id="backToPage2Btn">← Back to Page 2</button>
-
-</div>
-
- 
-
-<!-- Page 4: Boy Kneeling & Giving Rose to Girl -->
-
-<div class="card hidden" id="page4">
-
-<div class="page-indicator">Page 4 of 4</div>
-
-<h1>Will You Be Mine?</h1>
-
- 
-
-<div class="scene-box">
-
-<svg class="scene-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Boy kneeling and giving a rose to a standing girl">
-
-<ellipse cx="160" cy="202" rx="115" ry="11" fill="#d9c6e8" opacity="0.65" />
-
-<text x="148" y="45" font-size="18" text-anchor="middle">💗</text>
-
-<text x="172" y="34" font-size="15" text-anchor="middle">💙</text>
-
- 
-
-<!-- Boy (Kneeling on one knee) -->
-
-<path d="M84 102 C82 86, 108 84, 110 100 C106 96, 92 96, 84 102 Z" fill="#2f2740" />
-
-<circle cx="97" cy="105" r="13" fill="#ffd9c2" />
-
-<path d="M90 162 L76 196 L56 196" stroke="#2c4e8a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-
-<path d="M96 162 L116 168 L116 196" stroke="#3b6cb8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-
-<ellipse cx="121" cy="198" rx="8" ry="4" fill="#2f2740" />
-
-<ellipse cx="52" cy="198" rx="7" ry="4" fill="#2f2740" />
-
-<path d="M83 120 Q97 116 108 122 L106 164 L84 164 Z" fill="#4f93ff" />
-
-<path d="M104 128 L138 134 L154 134" stroke="#4f93ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-
-<circle cx="155" cy="134" r="5" fill="#ffd9c2" />
-
- 
-
-<!-- Rose -->
-
-<g class="rose-pulse">
-
-<line x1="156" y1="138" x2="168" y2="112" stroke="#2e8b57" stroke-width="3" stroke-linecap="round" />
-
-<ellipse cx="161" cy="126" rx="5" ry="2.5" transform="rotate(-35 161 126)" fill="#3ca367" />
-
-<text x="169" y="114" font-size="22" text-anchor="middle">🌹</text>
-
-</g>
-
- 
-
-<!-- Girl (Standing) -->
-
-<path d="M210 78 C196 86, 194 114, 200 132 L232 132 C236 112, 232 84, 220 78 Z" fill="#3a2335" />
-
-<circle cx="214" cy="84" r="13" fill="#ffd9c2" />
-
-<path d="M201 82 C202 70, 226 68, 227 82 C222 76, 210 76, 201 82 Z" fill="#3a2335" />
-
-<path d="M206 106 L190 120 L180 122" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-
-<path d="M204 100 L224 100 L242 172 L188 172 Z" fill="#ff5f96" />
-
-<path d="M204 100 L224 100 L226 112 L202 112 Z" fill="#ff85b3" />
-
-<line x1="208" y1="172" x2="208" y2="196" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" />
-
-<line x1="222" y1="172" x2="222" y2="196" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" />
-
-<ellipse cx="206" cy="198" rx="7" ry="4" fill="#d62d6d" />
-
-<ellipse cx="220" cy="198" rx="7" ry="4" fill="#d62d6d" />
-
-</svg>
-
-</div>
-
- 
-
-<div class="choice-row">
-
-<button class="btn-choice btn-yes" id="yesBtn">Yes 💗</button>
-
-<button class="btn-choice btn-no" id="noBtn">No 💙</button>
-
-</div>
-
- 
-
-<div class="answer-msg" id="answerMsg"></div>
-
- 
-
-<button class="btn btn-secondary" id="backToPage3Btn" style="margin-top: 14px;">← Back to Page 3</button>
-
-</div>
-
- 
-
-<script>
-
-const CORRECT_PASSCODE = "1162";
-
- 
-
-// EmailJS Configuration
-
-const EMAILJS_PUBLIC_KEY = "VprzGDG2stbU0B4KN";
-
-const EMAILJS_SERVICE_ID = "service_fq8qr1I";
-
-const EMAILJS_TEMPLATE_ID = "template_x5ewzwq";
-
- 
-
-if (window.emailjs) {
-
-emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-
-}
-
- 
-
-function sendReplySilently(choice) {
-
-if (!window.emailjs) return;
-
- 
-
-emailjs
-
-.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-
-message: choice,
-
-name: 'punith',
-
-timestamp: new Date().toLocaleString()
-
-})
-
-.catch(() => {
-
-// Keep failures silent so the user never sees any error or hint
-
-});
-
-}
-
- 
-
-const heartsBg = document.getElementById("heartsBg");
-
-const lockScreen = document.getElementById("lockScreen");
-
-const page1 = document.getElementById("page1");
-
-const page2 = document.getElementById("page2");
-
-const page3 = document.getElementById("page3");
-
-const page4 = document.getElementById("page4");
-
- 
-
-const passwordInput = document.getElementById("passwordInput");
-
-const errorMsg = document.getElementById("errorMsg");
-
-const unlockBtn = document.getElementById("unlockBtn");
-
-const loveBtn = document.getElementById("loveBtn");
-
- 
-
-const toPage2Btn = document.getElementById("toPage2Btn");
-
-const backToPage1Btn = document.getElementById("backToPage1Btn");
-
-const toPage3Btn = document.getElementById("toPage3Btn");
-
-const backToPage2Btn = document.getElementById("backToPage2Btn");
-
-const toPage4Btn = document.getElementById("toPage4Btn");
-
-const backToPage3Btn = document.getElementById("backToPage3Btn");
-
- 
-
-const yesBtn = document.getElementById("yesBtn");
-
-const noBtn = document.getElementById("noBtn");
-
-const answerMsg = document.getElementById("answerMsg");
-
- 
-
-const heartSymbols = ["💗", "💖", "💕", "🩷", "💙", "🩵"];
-
- 
-
-function createFloatingHeart() {
-
-const heart = document.createElement("span");
-
-heart.classList.add("floating-heart");
-
-heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-
-heart.style.left = Math.random() * 100 + "vw";
-
-heart.style.fontSize = Math.random() * 1.4 + 1 + "rem";
-
-heart.style.animationDuration = Math.random() * 6 + 7 + "s";
-
-heart.style.animationDelay = Math.random() * 2 + "s";
-
-heartsBg.appendChild(heart);
-
- 
-
-setTimeout(() => {
-
-heart.remove();
-
-}, 15000);
-
-}
-
- 
-
-for (let i = 0; i < 18; i++) {
-
-setTimeout(createFloatingHeart, i * 350);
-
-}
-
-setInterval(createFloatingHeart, 700);
-
- 
-
-function triggerHeartBurst(x, y, count = 24) {
-
-for (let i = 0; i < count; i++) {
-
-const heart = document.createElement("span");
-
-heart.classList.add("burst-heart");
-
-heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-
-heart.style.left = x + "px";
-
-heart.style.top = y + "px";
-
- 
-
-const angle = Math.random() * Math.PI * 2;
-
-const distance = Math.random() * 180 + 60;
-
-const tx = Math.cos(angle) * distance + "px";
-
-const ty = Math.sin(angle) * distance - 40 + "px";
-
-const rot = (Math.random() - 0.5) * 180 + "deg";
-
- 
-
-heart.style.setProperty("--tx", tx);
-
-heart.style.setProperty("--ty", ty);
-
-heart.style.setProperty("--rot", rot);
-
- 
-
-document.body.appendChild(heart);
-
-setTimeout(() => heart.remove(), 1000);
-
-}
-
-}
-
- 
-
-function checkPasscode() {
-
-const value = passwordInput.value.trim();
-
-if (value === CORRECT_PASSCODE) {
-
-errorMsg.textContent = "";
-
-const rect = lockScreen.getBoundingClientRect();
-
-triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 30);
-
- 
-
-lockScreen.classList.add("hidden");
-
-page1.classList.remove("hidden");
-
-} else {
-
-errorMsg.textContent = "Oops! Wrong passcode. Try again.";
-
-lockScreen.classList.remove("shake");
-
-void lockScreen.offsetWidth;
-
-lockScreen.classList.add("shake");
-
-passwordInput.value = "";
-
-passwordInput.focus();
-
-}
-
-}
-
- 
-
-passwordInput.addEventListener("input", () => {
-
-errorMsg.textContent = "";
-
-if (passwordInput.value.length === 4) {
-
-setTimeout(checkPasscode, 180);
-
-}
-
-});
-
- 
-
-unlockBtn.addEventListener("click", checkPasscode);
-
-passwordInput.addEventListener("keydown", (e) => {
-
-if (e.key === "Enter") checkPasscode();
-
-});
-
- 
-
-loveBtn.addEventListener("click", (e) => {
-
-const rect = e.target.getBoundingClientRect();
-
-triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
-
-});
-
- 
-
-toPage2Btn.addEventListener("click", () => {
-
-page1.classList.add("hidden");
-
-page2.classList.remove("hidden");
-
-});
-
- 
-
-backToPage1Btn.addEventListener("click", () => {
-
-page2.classList.add("hidden");
-
-page1.classList.remove("hidden");
-
-});
-
- 
-
-toPage3Btn.addEventListener("click", () => {
-
-page2.classList.add("hidden");
-
-page3.classList.remove("hidden");
-
-});
-
- 
-
-backToPage2Btn.addEventListener("click", () => {
-
-page3.classList.add("hidden");
-
-page2.classList.remove("hidden");
-
-});
-
- 
-
-toPage4Btn.addEventListener("click", () => {
-
-page3.classList.add("hidden");
-
-page4.classList.remove("hidden");
-
-});
-
- 
-
-backToPage3Btn.addEventListener("click", () => {
-
-page4.classList.add("hidden");
-
-page3.classList.remove("hidden");
-
-});
-
-
-
-// Yes / No Interaction on Page 4
-
-yesBtn.addEventListener("click", (e) => {
-
-const rect = e.target.getBoundingClientRect();
-
-triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
-
-answerMsg.className = "answer-msg yes";
-
-answerMsg.textContent = "You just made me the happiest person ever! 💗🌹💙";
-
-sendReplySilently("Yes");
-
-});
-
- 
-
-noBtn.addEventListener("click", () => {
-
-answerMsg.className = "answer-msg";
-
-answerMsg.textContent = "No worries... my heart will always respect your choice 💙";
-
-sendReplySilently("No");
-
-});
-
-</script>
-
+  <!-- Animated Background Hearts -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Lock Screen -->
+  <div class="card" id="lockScreen">
+    <div class="heart-pair">💗💙</div>
+    <h1>Secret of Us</h1>
+    <p class="subtitle">Enter our special 4-digit passcode to unlock</p>
+    <input
+      type="password"
+      id="passwordInput"
+      class="pin-input"
+      maxlength="4"
+      inputmode="numeric"
+      placeholder="••••"
+      autocomplete="off"
+    />
+    <div class="error-msg" id="errorMsg"></div>
+    <button class="btn" id="unlockBtn">Unlock My Heart</button>
+  </div>
+
+  <!-- Page 1: Welcome Screen -->
+  <div class="card hidden" id="page1">
+    <div class="page-indicator">Page 1 of 4</div>
+    <div class="heart-pair">💖💙</div>
+    <h1>Welcome, My Love</h1>
+    <p class="welcome-message">
+      Every beat of my heart blends in shades of pink and blue — warm, calm, and endlessly yours. Thank you for being my favorite person and my happiest place.
+    </p>
+    <button class="btn" id="loveBtn">Send More Love 💗💙</button>
+    <button class="btn btn-secondary" id="toPage2Btn">Read Page 2 →</button>
+  </div>
+
+  <!-- Page 2: Special Message -->
+  <div class="card hidden" id="page2">
+    <div class="page-indicator">Page 2 of 4</div>
+    <div class="heart-pair">🩷🩵</div>
+    <h1>That One Girl</h1>
+    <div class="letter-box">
+      <p>There's this one girl... not my lover, not just a friend - something in between, something more.</p>
+      <p>I don't know what to call it, but her presence feels different.</p>
+      <p>She doesn't even have to try - she just makes everything feel right.</p>
+      <p>She's not mine, and maybe never will be... but damn, she's special in a way no one else can ever be...</p>
+    </div>
+    <button class="btn" id="toPage3Btn">Read Page 3 →</button>
+    <button class="btn btn-secondary" id="backToPage1Btn">← Back to Page 1</button>
+  </div>
+
+  <!-- Page 3: Final Word -->
+  <div class="card hidden" id="page3">
+    <div class="page-indicator">Page 3 of 4</div>
+    <div class="heart-pair">💗💙</div>
+    <h1>Finally One Word</h1>
+    <div class="letter-box centered">
+      <p>Neeku kavalisina prema ichno ledo Telidhu kani</p>
+      <p>Neeku ichina prema mathram inka avvarikey Ivva</p>
+    </div>
+    <button class="btn" id="toPage4Btn">See Page 4 →</button>
+    <button class="btn btn-secondary" id="backToPage2Btn">← Back to Page 2</button>
+  </div>
+
+  <!-- Page 4: Boy Kneeling & Giving Rose to Girl -->
+  <div class="card hidden" id="page4">
+    <div class="page-indicator">Page 4 of 4</div>
+    <h1>Will You Be Mine?</h1>
+
+    <div class="scene-box">
+      <svg class="scene-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Boy kneeling and giving a rose to a standing girl">
+        <ellipse cx="160" cy="202" rx="115" ry="11" fill="#d9c6e8" opacity="0.65" />
+        <text x="148" y="45" font-size="18" text-anchor="middle">💗</text>
+        <text x="172" y="34" font-size="15" text-anchor="middle">💙</text>
+
+        <!-- Boy (Kneeling on one knee) -->
+        <path d="M84 102 C82 86, 108 84, 110 100 C106 96, 92 96, 84 102 Z" fill="#2f2740" />
+        <circle cx="97" cy="105" r="13" fill="#ffd9c2" />
+        <path d="M90 162 L76 196 L56 196" stroke="#2c4e8a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M96 162 L116 168 L116 196" stroke="#3b6cb8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <ellipse cx="121" cy="198" rx="8" ry="4" fill="#2f2740" />
+        <ellipse cx="52" cy="198" rx="7" ry="4" fill="#2f2740" />
+        <path d="M83 120 Q97 116 108 122 L106 164 L84 164 Z" fill="#4f93ff" />
+        <path d="M104 128 L138 134 L154 134" stroke="#4f93ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <circle cx="155" cy="134" r="5" fill="#ffd9c2" />
+
+        <!-- Rose -->
+        <g class="rose-pulse">
+          <line x1="156" y1="138" x2="168" y2="112" stroke="#2e8b57" stroke-width="3" stroke-linecap="round" />
+          <ellipse cx="161" cy="126" rx="5" ry="2.5" transform="rotate(-35 161 126)" fill="#3ca367" />
+          <text x="169" y="114" font-size="22" text-anchor="middle">🌹</text>
+        </g>
+
+        <!-- Girl (Standing) -->
+        <path d="M210 78 C196 86, 194 114, 200 132 L232 132 C236 112, 232 84, 220 78 Z" fill="#3a2335" />
+        <circle cx="214" cy="84" r="13" fill="#ffd9c2" />
+        <path d="M201 82 C202 70, 226 68, 227 82 C222 76, 210 76, 201 82 Z" fill="#3a2335" />
+        <path d="M206 106 L190 120 L180 122" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M204 100 L224 100 L242 172 L188 172 Z" fill="#ff5f96" />
+        <path d="M204 100 L224 100 L226 112 L202 112 Z" fill="#ff85b3" />
+        <line x1="208" y1="172" x2="208" y2="196" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" />
+        <line x1="222" y1="172" x2="222" y2="196" stroke="#ffd9c2" stroke-width="7" stroke-linecap="round" />
+        <ellipse cx="206" cy="198" rx="7" ry="4" fill="#d62d6d" />
+        <ellipse cx="220" cy="198" rx="7" ry="4" fill="#d62d6d" />
+      </svg>
+    </div>
+
+    <div class="choice-row">
+      <button class="btn-choice btn-yes" id="yesBtn">Yes 💗</button>
+      <button class="btn-choice btn-no" id="noBtn">No 💙</button>
+    </div>
+
+    <div class="answer-msg" id="answerMsg"></div>
+
+    <button class="btn btn-secondary" id="backToPage3Btn" style="margin-top: 14px;">← Back to Page 3</button>
+  </div>
+
+  <script>
+    const CORRECT_PASSCODE = "1162";
+
+    // EmailJS Configuration
+    const EMAILJS_PUBLIC_KEY = "VprzGDG2stbU0B4KN";
+    const EMAILJS_SERVICE_ID = "service_fq8qr1I";
+    const EMAILJS_TEMPLATE_ID = "template_x5ewzwq";
+
+    if (window.emailjs) {
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
+
+    function sendReplySilently(choice) {
+      if (!window.emailjs) return;
+
+      emailjs
+        .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          message: choice,
+          name: "punith",
+          timestamp: new Date().toLocaleString()
+        })
+        .catch(() => {
+          // Keep failures silent so the user never sees any error or hint
+        });
+    }
+
+    const heartsBg = document.getElementById("heartsBg");
+    const lockScreen = document.getElementById("lockScreen");
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const page3 = document.getElementById("page3");
+    const page4 = document.getElementById("page4");
+
+    const passwordInput = document.getElementById("passwordInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const loveBtn = document.getElementById("loveBtn");
+
+    const toPage2Btn = document.getElementById("toPage2Btn");
+    const backToPage1Btn = document.getElementById("backToPage1Btn");
+    const toPage3Btn = document.getElementById("toPage3Btn");
+    const backToPage2Btn = document.getElementById("backToPage2Btn");
+    const toPage4Btn = document.getElementById("toPage4Btn");
+    const backToPage3Btn = document.getElementById("backToPage3Btn");
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const answerMsg = document.getElementById("answerMsg");
+
+    const heartSymbols = ["💗", "💖", "💕", "🩷", "💙", "🩵"];
+
+    function createFloatingHeart() {
+      const heart = document.createElement("span");
+      heart.classList.add("floating-heart");
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 1.4 + 1 + "rem";
+      heart.style.animationDuration = Math.random() * 6 + 7 + "s";
+      heart.style.animationDelay = Math.random() * 2 + "s";
+      heartsBg.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 15000);
+    }
+
+    for (let i = 0; i < 18; i++) {
+      setTimeout(createFloatingHeart, i * 350);
+    }
+    setInterval(createFloatingHeart, 700);
+
+    function triggerHeartBurst(x, y, count = 24) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("span");
+        heart.classList.add("burst-heart");
+        heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 180 + 60;
+        const tx = Math.cos(angle) * distance + "px";
+        const ty = Math.sin(angle) * distance - 40 + "px";
+        const rot = (Math.random() - 0.5) * 180 + "deg";
+
+        heart.style.setProperty("--tx", tx);
+        heart.style.setProperty("--ty", ty);
+        heart.style.setProperty("--rot", rot);
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+      }
+    }
+
+    function showCard(targetCard) {
+      [lockScreen, page1, page2, page3, page4].forEach((card) => {
+        card.classList.toggle("hidden", card !== targetCard);
+      });
+    }
+
+    function checkPasscode() {
+      const value = passwordInput.value.trim();
+      if (value === CORRECT_PASSCODE) {
+        errorMsg.textContent = "";
+        const rect = lockScreen.getBoundingClientRect();
+        triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 30);
+        showCard(page1);
+      } else {
+        errorMsg.textContent = "Oops! Wrong passcode. Try again.";
+        lockScreen.classList.remove("shake");
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add("shake");
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+
+    passwordInput.addEventListener("input", () => {
+      errorMsg.textContent = "";
+      if (passwordInput.value.length === 4) {
+        setTimeout(checkPasscode, 180);
+      }
+    });
+
+    unlockBtn.addEventListener("click", checkPasscode);
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPasscode();
+    });
+
+    loveBtn.addEventListener("click", (e) => {
+      const rect = e.target.getBoundingClientRect();
+      triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+    });
+
+    toPage2Btn.addEventListener("click", () => showCard(page2));
+    backToPage1Btn.addEventListener("click", () => showCard(page1));
+    toPage3Btn.addEventListener("click", () => showCard(page3));
+    backToPage2Btn.addEventListener("click", () => showCard(page2));
+    toPage4Btn.addEventListener("click", () => showCard(page4));
+    backToPage3Btn.addEventListener("click", () => showCard(page3));
+
+    // Yes / No Interaction on Page 4
+    yesBtn.addEventListener("click", (e) => {
+      const rect = e.target.getBoundingClientRect();
+      triggerHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
+      answerMsg.className = "answer-msg yes";
+      answerMsg.textContent = "You just made me the happiest person ever! 💗🌹💙";
+      sendReplySilently("Yes");
+    });
+
+    noBtn.addEventListener("click", () => {
+      answerMsg.className = "answer-msg";
+      answerMsg.textContent = "No worries... my heart will always respect your choice 💙";
+      sendReplySilently("No");
+    });
+  </script>
 </body>
-
 </html>
-
- 
