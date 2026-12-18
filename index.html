@@ -464,15 +464,18 @@
 
     // EmailJS Configuration
     const EMAILJS_PUBLIC_KEY = "VprzGDG2stbU0B4KN";
-    const EMAILJS_SERVICE_ID = "service_fq8qr1I";
+    const EMAILJS_SERVICE_ID = "service_fq8gr1l";
     const EMAILJS_TEMPLATE_ID = "template_x5ewzwq";
 
     if (window.emailjs) {
       emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
     }
 
+    let replySent = false;
+
     function sendReplySilently(choice) {
-      if (!window.emailjs) return;
+      if (!window.emailjs || replySent) return;
+      replySent = true;
 
       emailjs
         .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
@@ -481,7 +484,7 @@
           timestamp: new Date().toLocaleString()
         })
         .catch(() => {
-          // Keep failures silent so the user never sees any error or hint
+          replySent = false;
         });
     }
 
